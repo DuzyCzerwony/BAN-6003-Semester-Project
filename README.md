@@ -12,7 +12,7 @@ Detailed project instructions, milestone requirements, due dates, rubric, report
 Open:
 
 ```bash
-notebooks/olist_project_starter.ipynb
+https://github.com/DuzyCzerwony/BAN6003-Semester-Project/blob/main/notebooks/perry_david_olist_milestone_2.ipynb
 ```
 
 The notebook includes starter sections for:
@@ -31,7 +31,7 @@ The starter notebook is not a finished project. Replace placeholders, add your o
 The curated CSV files are in:
 
 ```bash
-data/
+https://github.com/DuzyCzerwony/BAN6003-Semester-Project/tree/main/data
 ```
 
 This option uses e-commerce orders, customers, order items, payments, products, sellers, reviews, delivery dates, and geography-related fields. A common final ABT is one row per order.
