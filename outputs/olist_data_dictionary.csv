@@ -1,0 +1,38 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+order_id,str,Unique order identifier,orders,Kept from orders,One row per order; no duplicates
+customer_id,str,Customer identifier for the order,orders,Kept from orders,Used to join customer information
+order_status,str,Current order status,orders,Kept from orders,Not all orders were delivered
+order_purchase_timestamp,datetime64[us],Date and time of purchase,orders,Converted to datetime,No missing values
+order_approved_at,datetime64[us],Date and time of order approval,orders,Converted to datetime,39 missing values
+order_delivered_carrier_date,datetime64[us],Date sent to carrier,orders,Converted to datetime,452 missing values
+order_delivered_customer_date,datetime64[us],Actual customer delivery date,orders,Converted to datetime,775 missing values
+order_estimated_delivery_date,datetime64[us],Estimated delivery date,orders,Converted to datetime,No missing values
+customer_unique_id,str,Identifier for the customer across orders,customers,Joined using customer_id,Different from customer_id
+customer_zip_code_prefix,string,Customer ZIP-code prefix,customers,Converted to five-character string,Preserves leading zeros
+customer_city,str,Customer city,customers,Joined using customer_id,No missing values
+customer_state,str,Customer state,customers,Joined using customer_id,No missing values
+geolocation_zip_code_prefix,string,Matched geographic ZIP prefix,geolocation,Joined using customer ZIP prefix,86 unmatched customer records
+customer_lat,float64,Customer ZIP-area latitude,geolocation,Joined from geographic summary,86 missing values
+customer_lng,float64,Customer ZIP-area longitude,geolocation,Joined from geographic summary,86 missing values
+customer_geo_source_records,float64,Geographic records for matched ZIP prefix,geolocation,Count from geographic summary,86 missing values
+order_item_count,float64,Number of items in the order,order_items,Count grouped by order_id,209 missing order summaries
+product_count,float64,Number of different products,order_items,Unique product count by order_id,209 missing order summaries
+seller_count,float64,Number of different sellers,order_items,Unique seller count by order_id,209 missing order summaries
+category_count,float64,Number of different product categories,"products, translation",Unique English category count by order_id,209 missing order summaries
+seller_state_count,float64,Number of different seller states,"order_items, sellers",Unique seller state count by order_id,209 missing order summaries
+item_price_total,float64,Total item prices for an order,order_items,Sum of price grouped by order_id,Excludes freight; 209 missing
+freight_total,float64,Total freight charges for an order,order_items,Sum of freight_value by order_id,209 missing order summaries
+product_weight_mean_g,float64,Average product weight in grams,"products, order_items",Mean product_weight_g by order_id,211 missing values
+payment_record_count,int64,Number of payment records,order_payments,Count payment_sequential by order_id,No missing values
+payment_total,float64,Total payment amount for an order,order_payments,Sum of payment_value by order_id,Some totals differ from item and freight totals
+payment_installments_max,int64,Largest installment count for an order,order_payments,Maximum installments by order_id,No missing values
+payment_type_count,int64,Number of different payment types,order_payments,Unique payment types by order_id,No missing values
+review_record_count,float64,Number of review records for an order,order_reviews,Count review records by order_id,203 missing order summaries
+review_score_mean,float64,Average customer review score,order_reviews,Mean review_score by order_id,203 missing values
+review_comment_present,float64,Indicates whether any review has a comment,order_reviews,1 if any review comment exists; otherwise 0,203 missing values
+purchase_month,int32,Month of purchase,orders,Month extracted from purchase timestamp,Values from 1 to 12
+purchase_dayofweek,int32,Day of week of purchase,orders,Day extracted from purchase timestamp,Monday is 0; Sunday is 6
+promised_delivery_days,int64,Days from purchase to estimated delivery,orders,Estimated delivery date minus purchase date,Calculated using whole days
+delivery_days,float64,Days from purchase to actual delivery,orders,Actual delivery date minus purchase date,775 missing values
+delivered_late,Int64,Indicates whether delivery was late,orders,1 if delivered after arrived estimated date; 0 if it arrived on time or earlier,778 missing outcomes
+high_review_score,Int64,Indicates a review score of at least 4,order_reviews,1 if average review score is 4 or higher; otherwise 0,203 missing values
