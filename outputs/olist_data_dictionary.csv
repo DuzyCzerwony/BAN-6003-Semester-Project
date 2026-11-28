@@ -28,11 +28,11 @@ payment_total,float64,Total payment amount for an order,order_payments,Sum of pa
 payment_installments_max,int64,Largest installment count for an order,order_payments,Maximum installments by order_id,No missing values
 payment_type_count,int64,Number of different payment types,order_payments,Unique payment types by order_id,No missing values
 review_record_count,float64,Number of review records for an order,order_reviews,Count review records by order_id,203 missing order summaries
-review_score_mean,float64,Average customer review score,order_reviews,Mean review_score by order_id,203 missing values
-review_comment_present,float64,Indicates whether any review has a comment,order_reviews,1 if any review comment exists; otherwise 0,203 missing values
+review_score_mean,float64,Average customer review score,order_reviews,Mean review_score by order_id,203 missing values; primary outcome variable.
+review_comment_present,float64,Indicates whether any review has a comment,order_reviews,1 if any review comment exists; otherwise 0,203 missing values; review-derived variable; potential leakage concern.
 purchase_month,int32,Month of purchase,orders,Month extracted from purchase timestamp,Values from 1 to 12
 purchase_dayofweek,int32,Day of week of purchase,orders,Day extracted from purchase timestamp,Monday is 0; Sunday is 6
-promised_delivery_days,int64,Days from purchase to estimated delivery,orders,Estimated delivery date minus purchase date,Calculated using whole days
-delivery_days,float64,Days from purchase to actual delivery,orders,Actual delivery date minus purchase date,775 missing values
-delivered_late,Int64,Indicates whether delivery was late,orders,1 if delivered after arrived estimated date; 0 if it arrived on time or earlier,778 missing outcomes
-high_review_score,Int64,Indicates a review score of at least 4,order_reviews,1 if average review score is 4 or higher; otherwise 0,203 missing values
+promised_delivery_days,int64,Days from purchase to estimated delivery,orders,Estimated delivery date minus purchase date,Calculated using whole days; potential control variable.
+delivery_days,float64,Days from purchase to actual delivery,orders,Actual delivery date minus purchase date,775 missing values; only available after delivery.
+delivered_late,Int64,Indicates whether delivery was late,orders,1 if delivered after the estimated delivery date; 0 if delivered on time or earlier; missing if the order is not delivered or required delivery dates are unavailable.,778 missing outcomes; primary explanatory variable; available after delivery.
+high_review_score,Int64,Indicates a review score of at least 4,order_reviews,1 if average review score is 4 or higher; otherwise 0,203 missing values; derived from the primary outcome; exclude as an explanatory variable.
