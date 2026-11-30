@@ -1,0 +1,9 @@
+Variable,Coefficient
+delivered_late,-1.791709103711185
+seller_customer_distance_max_km,7.346474526189949e-06
+promised_delivery_days,-0.010503427619283568
+order_item_count,-0.20262380049804182
+seller_count,-1.0529869308340631
+item_price_total,5.624149207098482e-05
+freight_total,-0.00113381716250086
+product_weight_mean_g,-2.8641919685937215e-06

@@ -1,0 +1,12 @@
+Metric,Logistic Regression,Decision Tree
+Training observations,19130.0,19130.0
+Test observations,4783.0,4783.0
+Explanatory variables,7.0,7.0
+Baseline accuracy,0.9226426928705833,0.9226426928705833
+Model accuracy,0.9226426928705833,0.9226426928705833
+Precision,0.0,0.5
+Recall,0.0,0.005405405405405406
+True negatives,4413.0,4411.0
+False positives,0.0,2.0
+False negatives,370.0,368.0
+True positives,0.0,2.0
