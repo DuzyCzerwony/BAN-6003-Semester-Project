@@ -1,83 +1,109 @@
-# BAN 6003 Final Project Option 2: Olist E-Commerce Orders
+# Delivery Punctuality and Customer Review Scores in Olist E-Commerce
 
-**BAN 6003: Data Management and Analytics Integration**  
-**Final Project GitHub Template**
+**David Perry**  
+**BAN 6003 – Data Management and Analytics Integration**  
+**Final Project – Option 2 | December 2026**
 
-This repository contains the project starter notebook, curated data files, environment files, and output folders for the Olist E-Commerce final project option.
+## Project Overview
 
-Detailed project instructions, milestone requirements, due dates, rubric, report guide, and presentation guide are provided in Canvas/LMS.
+This project examined the relationship between delivery punctuality and customer review scores in the Olist e-commerce marketplace. It also explored whether geographic distance and information available at purchase time could help identify orders at risk of late delivery.
 
-## Start Here
+The project followed the complete data-to-insight workflow, including data profiling, cleaning, transformation, integration, SQL validation, analytical base table (ABT) construction, modeling, interpretation and business recommendations.
 
-Open:
+## Final Notebook
 
-```bash
-https://github.com/DuzyCzerwony/BAN6003-Semester-Project/blob/main/notebooks/perry_david_olist_milestone_2.ipynb
-```
+[Open the final project notebook](notebooks/perry_david_olist_final_project.ipynb)
 
-The notebook includes starter sections for:
+The notebook contains the full report, Python and SQL code, saved analytical outputs, limitations, recommendations and AI Use Disclosure.
 
-- loading the data
-- basic data profiling
-- Milestone 1
-- Milestone 2
-- Milestone 3
-- final interpretation, ethics, and recommendations
+## Business Questions
 
-The starter notebook is not a finished project. Replace placeholders, add your own code, explain your decisions, and build your own final report.
+- **Primary:** Is late delivery associated with lower customer review scores in the curated Olist orders?
+- **Supplemental:** Is greater seller-to-customer geographic distance associated with a higher likelihood of late delivery, and can purchase-time information help identify orders at risk?
 
-## Data
+The intended users are operations, logistics, seller-performance and customer-experience managers.
 
-The curated CSV files are in:
+## Data Sources and Preparation
 
-```bash
-https://github.com/DuzyCzerwony/BAN6003-Semester-Project/tree/main/data
-```
+The nine source CSV files came from the [instructor-provided Olist project repository](https://github.com/tianhaiz/ban6003-project-option-2-olist-template/tree/main/data). These files represent a curated subset of the Olist data rather than the full public dataset. See [data/README.md](data/README.md) for source-table descriptions and join guidance.
 
-This option uses e-commerce orders, customers, order items, payments, products, sellers, reviews, delivery dates, and geography-related fields. A common final ABT is one row per order.
+I examined missing values, duplicate identifiers, data types and unusual values. I standardized ZIP-code prefixes and aggregated item, payment and review records by order before integrating the tables. I also calculated estimated seller-to-customer geographic distances using ZIP-based coordinates.
 
-Important: `order_items.csv`, `order_payments.csv`, and `order_reviews.csv` may have multiple rows per order. Aggregate lower-level tables by `order_id` before merging them into an order-level ABT.
+The final ABT contained 25,000 unique orders and 39 columns, with one row per order. DuckDB SQL queries were used to validate the preliminary and final ABTs against pandas results. The final data dictionary documented every ABT column.
 
-See `data/README.md` for row meaning, expected keys, target eligibility, and join guidance for each file.
+## Analytical Methods and Key Findings
 
-## Working Environment
+The primary analysis used descriptive statistics and simple and multiple linear regression to examine historical associations with customer review scores. The supplemental analysis used logistic regression and decision trees, including class-weighted alternatives and classification-threshold comparisons.
 
-Recommended path:
+| Measure | Result |
+| --- | ---: |
+| Orders with known delivery outcomes and review scores | 24,050 |
+| Average review score – on-time orders | 4.31 / 5 |
+| Average review score – late orders | 2.55 / 5 |
+| Multiple regression observations | 23,913 |
+| Multiple regression late-delivery coefficient | −1.79 |
+| Multiple regression R-squared (in-sample) | 16.62% |
+| Selected decision tree threshold | 0.10 |
+| Selected decision tree test recall | 25.79% |
+| Selected decision tree test precision | 13.61% |
+| Selected decision tree test ROC AUC | 0.5883 |
 
-1. Create your own repository from this template.
-2. Open the repository in GitHub Codespaces.
-3. Wait for dependencies to install automatically.
-4. Open the starter notebook.
-5. Run cells from top to bottom.
+Late delivery was associated with lower customer review scores, but the historical analysis does not establish causation. The selected decision tree identified 98 of 380 late orders in a held-out test sample of 4,817 orders. Its predictive performance was limited, and the model is not ready for operational use.
 
-Local path:
+## Business Recommendations
 
-```bash
-conda activate base
-python -m pip install -r requirements.txt
-code .
-```
+1. Monitor delivery punctuality and customer satisfaction together.
+2. Investigate delivery commitments and geographic fulfillment patterns before making logistics decisions.
+3. Evaluate early-warning models using more recent orders, realistic review capacity and intervention costs before considering a human-reviewed pilot.
 
-## Expected Repository Organization
+## Repository Organization
 
-Use the existing folders:
+| Location | Description |
+| --- | --- |
+| `README.md` | Project overview and execution instructions |
+| `requirements.txt` | Python environment dependencies |
+| `data/` | Nine original source CSV files and data documentation |
+| `notebooks/` | Final Jupyter notebook |
+| `outputs/` | Final ABT, data dictionary and supporting analytical results |
+| `reports/` | Optional HTML report, if exported |
 
-- `notebooks/`: your project notebook
-- `data/`: provided data files
-- `outputs/`: final ABT, data dictionary, model metrics, or exported outputs
-- `reports/`: HTML report or other final report files
+### Output Files
 
-## Final Submission
+| File in `outputs/` | Description |
+| --- | --- |
+| `olist_final_abt.csv` | Final order-level ABT (25,000 rows, 39 columns) |
+| `olist_data_dictionary.csv` | Documentation of all 39 final ABT columns |
+| `olist_preliminary_abt.csv` | Preliminary ABT before geographic distance enhancement |
+| `olist_review_score_summary.csv` | Review-score descriptive statistics |
+| `olist_regression_coefficients.csv` | Multiple regression coefficients |
+| `olist_regression_comparison.csv` | Simple and multiple regression comparison |
+| `olist_classification_comparison.csv` | Original classification benchmark results |
+| `olist_tree_feature_importance.csv` | Original decision tree feature importance |
+| `olist_classification_validation.csv` | Expanded model and threshold validation results |
+| `olist_classification_experiment.csv` | Selected model and majority baseline test results |
+| `olist_selected_confusion_matrix.png` | Selected decision tree test confusion matrix |
 
-Submit your GitHub repository link through Canvas.
+## Reproducing the Analysis
 
-Your final repository should include:
+The notebook uses Python, pandas, NumPy, scikit-learn, Matplotlib and DuckDB. SQL validation runs locally through DuckDB; no hosted database or database credentials are needed.
 
-- final notebook `.ipynb`
-- HTML report exported from the notebook
-- final ABT, if required
-- data dictionary
-- model metrics or structured analysis outputs
-- presentation or recording, according to Canvas instructions
+1. Clone or download this repository and open its root folder in VS Code or a suitable Jupyter environment.
+2. Install the dependencies in your active Python environment:
 
-If your repository is private, make sure the instructor has access before submitting the link.
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+3. Open `notebooks/perry_david_olist_final_project.ipynb` and select the Python kernel associated with that environment.
+4. Use **Restart & Run All** to execute the notebook from top to bottom, then save it with its outputs.
+5. Review the generated files in `outputs/`. The notebook includes checks of the ABT, data dictionary and exported results.
+
+The software versions used for the saved execution are recorded in Section 12 of the notebook. The notebook uses relative paths and expects the original source files in `data/`.
+
+## Limitations and Responsible Use
+
+The data are a curated historical sample. Missing values and complete-case exclusions may introduce selection bias, and ZIP-based distances are estimates rather than actual shipping routes. The regression results are explanatory and in-sample, while the classification results require further validation on more recent orders. The findings should support human decision-making rather than automated penalties or service restrictions.
+
+## AI Use Disclosure
+
+I used ChatGPT as a supplemental learning and development resource. The full disclosure, including the specific assistance received and my responsibility for the final work, is provided in the last Markdown cell of the final notebook.
